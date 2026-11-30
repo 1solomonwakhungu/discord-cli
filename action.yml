@@ -52,7 +52,7 @@ runs:
   using: "composite"
   steps:
     - name: Set up uv
-      uses: astral-sh/setup-uv@v5
+      uses: astral-sh/setup-uv@v7
 
     - name: Execute discord-cli
       id: run
