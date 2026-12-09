@@ -7,6 +7,7 @@ from pathlib import Path
 
 import click
 import pytest
+
 from discord_cli import __version__, manpage
 from discord_cli.cli import main
 

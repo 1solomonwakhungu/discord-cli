@@ -71,6 +71,7 @@ class TestRoleCreate:
 class TestRoleAssign:
     def test_assigns_role_to_member(self, cli_runner, use_client, guild_with_roles):
         from tests.conftest import make_member
+
         m = make_member(id=200, name="TestUser", roles=[])
         guild = make_guild(id=1, name="TestGuild", roles=guild_with_roles.roles, members=[m])
         client = make_client(guild)

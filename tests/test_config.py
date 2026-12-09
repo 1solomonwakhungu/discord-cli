@@ -52,6 +52,7 @@ class TestTokenPrecedence:
         (isolated_cwd / ".env").write_text("DISCORD_BOT_TOKEN=dotenv-token\n")
 
         from dotenv import load_dotenv
+
         load_dotenv(str(isolated_cwd / ".env"), override=True)
 
         config = load_config()

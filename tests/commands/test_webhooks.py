@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+from unittest.mock import AsyncMock
 
 import pytest
 
@@ -16,9 +17,6 @@ def guild_with_webhooks():
     guild = make_guild(id=1, name="TestGuild", channels=[ch])
     guild.webhooks = AsyncMock(return_value=[wh])
     return guild
-
-
-from unittest.mock import AsyncMock
 
 
 class TestWebhookList:
@@ -35,7 +33,9 @@ class TestWebhookCreate:
     def test_creates_webhook(self, cli_runner, use_client, guild_with_webhooks):
         client = make_client(guild_with_webhooks)
         use_client(client)
-        result = cli_runner.invoke(main, ["webhook", "create", "--channel", "300", "--name", "NewHook"])
+        result = cli_runner.invoke(
+            main, ["webhook", "create", "--channel", "300", "--name", "NewHook"]
+        )
         assert result.exit_code == 0
 
 

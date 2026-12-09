@@ -30,12 +30,19 @@ class TestPermissionsSet:
     def test_sets_role_permission(self, cli_runner, use_client, guild_with_perms):
         client = make_client(guild_with_perms)
         use_client(client)
-        result = cli_runner.invoke(main, [
-            "permissions", "set",
-            "--channel", "300",
-            "--role", "2",
-            "--allow", "send_messages",
-        ])
+        result = cli_runner.invoke(
+            main,
+            [
+                "permissions",
+                "set",
+                "--channel",
+                "300",
+                "--role",
+                "2",
+                "--allow",
+                "send_messages",
+            ],
+        )
         assert result.exit_code == 0
 
 
@@ -43,11 +50,17 @@ class TestPermissionsReset:
     def test_resets_role_permission(self, cli_runner, use_client, guild_with_perms):
         client = make_client(guild_with_perms)
         use_client(client)
-        result = cli_runner.invoke(main, [
-            "permissions", "reset",
-            "--channel", "300",
-            "--role", "2",
-        ])
+        result = cli_runner.invoke(
+            main,
+            [
+                "permissions",
+                "reset",
+                "--channel",
+                "300",
+                "--role",
+                "2",
+            ],
+        )
         assert result.exit_code == 0
 
 

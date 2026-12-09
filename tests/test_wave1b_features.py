@@ -8,11 +8,10 @@ from types import SimpleNamespace
 from unittest.mock import AsyncMock, MagicMock
 
 import discord
-import pytest
 
 from discord_cli.cli import main
 from discord_cli.message_builder import load_embed, split_content
-from discord_cli.output import OutputOptions, enforce_max_chars, project_fields, stringify_ids
+from discord_cli.output import enforce_max_chars, project_fields, stringify_ids
 from tests.conftest import (
     async_iter,
     make_client,
@@ -56,25 +55,33 @@ class TestOutputShapingAndPositionIndependentFlags:
         use_client(make_client(guild))
 
         # jsonl
-        r_jsonl = cli_runner.invoke(main, ["channel", "list", "--format", "jsonl", "--fields", "id,name"])
+        r_jsonl = cli_runner.invoke(
+            main, ["channel", "list", "--format", "jsonl", "--fields", "id,name"]
+        )
         assert r_jsonl.exit_code == 0
         lines = [json.loads(line) for line in r_jsonl.output.strip().splitlines()]
         assert lines == [{"id": 300, "name": "general"}, {"id": 301, "name": "alerts"}]
 
         # csv
-        r_csv = cli_runner.invoke(main, ["channel", "list", "--format", "csv", "--fields", "id,name"])
+        r_csv = cli_runner.invoke(
+            main, ["channel", "list", "--format", "csv", "--fields", "id,name"]
+        )
         assert r_csv.exit_code == 0
         assert "id,name" in r_csv.output
         assert "300,general" in r_csv.output
 
         # markdown
-        r_md = cli_runner.invoke(main, ["channel", "list", "--format", "markdown", "--fields", "id,name"])
+        r_md = cli_runner.invoke(
+            main, ["channel", "list", "--format", "markdown", "--fields", "id,name"]
+        )
         assert r_md.exit_code == 0
         assert "| id | name |" in r_md.output
         assert "| 300 | general |" in r_md.output
 
         # raw
-        r_raw = cli_runner.invoke(main, ["channel", "list", "--format", "raw", "--fields", "id,name"])
+        r_raw = cli_runner.invoke(
+            main, ["channel", "list", "--format", "raw", "--fields", "id,name"]
+        )
         assert r_raw.exit_code == 0
         raw_data = json.loads(r_raw.output)
         assert "ok" not in raw_data
@@ -124,9 +131,7 @@ class TestOutputShapingAndPositionIndependentFlags:
 
 
 class TestRichMessagingAndPagination:
-    def test_message_send_with_file_reply_silent_and_split(
-        self, cli_runner, use_client, tmp_path
-    ):
+    def test_message_send_with_file_reply_silent_and_split(self, cli_runner, use_client, tmp_path):
         ch = make_text_channel(id=300, name="general")
         sent1 = make_message(id=601, channel=ch, content="part1")
         sent2 = make_message(id=602, channel=ch, content="part2")
@@ -308,7 +313,9 @@ class TestAuditDoctorAndRawApi:
             guild_permissions=discord.Permissions(manage_channels=True, send_messages=True),
         )
         ch = make_text_channel(id=300, name="general")
-        ch.permissions_for = MagicMock(return_value=discord.Permissions(view_channel=True, send_messages=True))
+        ch.permissions_for = MagicMock(
+            return_value=discord.Permissions(view_channel=True, send_messages=True)
+        )
         guild = make_guild(id=1, name="HQ", roles=[bot_role], channels=[ch], members=[bot_member])
         client = make_client(guild)
         client.user = make_user(id=999, name="OpsBot", bot=True)
