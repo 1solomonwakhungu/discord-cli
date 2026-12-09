@@ -46,7 +46,10 @@ class TestMultiGuildFailClosed:
         assert result.exit_code == 1
         payload = json.loads(result.output)
         assert payload["ok"] is False
-        assert "multiple" in payload["error"]["message"].lower() or "2 guilds" in payload["error"]["message"]
+        assert (
+            "multiple" in payload["error"]["message"].lower()
+            or "2 guilds" in payload["error"]["message"]
+        )
         assert "--guild" in payload["error"]["message"]
 
     def test_refuses_when_rest_fetch_guilds_returns_multiple(self, cli_runner, use_client):
@@ -149,7 +152,9 @@ class TestSearchFixes:
         forbidden_ch.history = MagicMock(return_value=forbidden_iter())
         open_ch = make_text_channel(id=302, name="public")
         open_ch.history = MagicMock(
-            return_value=async_iter([make_message(id=777, channel=open_ch, content="deploy ok", created_at=now)])
+            return_value=async_iter(
+                [make_message(id=777, channel=open_ch, content="deploy ok", created_at=now)]
+            )
         )
         guild = make_guild(id=1, name="TestGuild", channels=[forbidden_ch, open_ch])
         use_client(make_client(guild))
@@ -226,7 +231,8 @@ class TestMemberFixes:
         use_client(make_client(guild))
 
         result = cli_runner.invoke(
-            main, ["member", "ban", "888888", "--reason", "Raider left", "--delete-message-days", "1"]
+            main,
+            ["member", "ban", "888888", "--reason", "Raider left", "--delete-message-days", "1"],
         )
 
         assert result.exit_code == 0

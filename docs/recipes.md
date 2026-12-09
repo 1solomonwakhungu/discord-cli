@@ -134,6 +134,7 @@ def run(*args):
         raise SystemExit(result.stderr.strip() or result.stdout.strip())
     return json.loads(result.stdout)
 
+
 channels = run("channel", "list")
 general = next(c for c in channels["data"]["channels"] if c["name"] == "general")
 run("message", "send", str(general["id"]), "--content", "Hello from a terminal agent.")

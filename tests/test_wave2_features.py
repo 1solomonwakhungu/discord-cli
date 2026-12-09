@@ -16,7 +16,6 @@ from discord_cli.config import (
     load_config,
     load_merged_toml,
     resolve_guild_identifier,
-    save_user_config,
 )
 from discord_cli.errors import (
     EXIT_AUTH_CONFIG,

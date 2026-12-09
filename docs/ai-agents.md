@@ -63,13 +63,12 @@ discord-cli channel list | codex "Find the channel named 'general' and return it
 import subprocess
 import json
 
+
 def discord_cli(*args):
     """Run a discord-cli command and return parsed JSON."""
-    result = subprocess.run(
-        ["discord-cli"] + list(args),
-        capture_output=True, text=True
-    )
+    result = subprocess.run(["discord-cli"] + list(args), capture_output=True, text=True)
     return json.loads(result.stdout)
+
 
 # Example: List channels, find 'general', send a message
 channels = discord_cli("channel", "list")

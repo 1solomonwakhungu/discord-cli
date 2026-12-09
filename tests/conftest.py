@@ -21,8 +21,6 @@ import pytest
 from click.testing import CliRunner
 
 from discord_cli.errors import DiscordCliError
-from discord_cli.output import make_payload, print_output
-
 
 # ---------------------------------------------------------------------------
 # Fake discord.py object factories.
@@ -166,9 +164,7 @@ def make_voice_channel(
     return channel
 
 
-def make_category(
-    *, id: int = 400, name: str = "TestCategory", position: int = 0
-) -> MagicMock:
+def make_category(*, id: int = 400, name: str = "TestCategory", position: int = 0) -> MagicMock:
     category = MagicMock(spec=discord.CategoryChannel)
     category.id = id
     category.name = name

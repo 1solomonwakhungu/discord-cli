@@ -5,13 +5,13 @@ from __future__ import annotations
 import json
 import sys
 from pathlib import Path
-from unittest.mock import AsyncMock, MagicMock
+from unittest.mock import MagicMock
 
 import pytest
 
 from discord_cli.cli import main
 from discord_cli.config import _dump_toml, load_merged_toml, load_user_toml
-from discord_cli.errors import EXIT_POLICY, EXIT_USAGE, PolicyDeniedError
+from discord_cli.errors import EXIT_POLICY, EXIT_USAGE, CliError, PolicyDeniedError
 from discord_cli.output import OutputOptions, shape_payload
 from discord_cli.policy import (
     COMMAND_METADATA,
@@ -106,7 +106,7 @@ class TestC1ApiRequestAllowlistEnforcement:
             canonicalize_api_endpoint("/guilds/123/members?q=a%20b")
             == "/guilds/123/members?q=a%20b"
         )
-        with pytest.raises(Exception):
+        with pytest.raises(CliError):
             canonicalize_api_endpoint("/guilds/%31%32%33/members")
 
 
@@ -355,7 +355,7 @@ class TestMediumAndLowFindings:
         assert parse_snowflake("٢٣٤") is None
         assert parse_snowflake("0") is None
         assert parse_snowflake(str(1 << 64)) is None
-        assert parse_message_url(f"https://discord.com/channels/0/1/2") is None
+        assert parse_message_url("https://discord.com/channels/0/1/2") is None
 
         # Non-ASCII digit in env fails closed cleanly (no traceback)
         res = cli_runner.invoke(main, ["channel", "list"], env={"DISCORD_CLI_ALLOW_GUILDS": "²"})

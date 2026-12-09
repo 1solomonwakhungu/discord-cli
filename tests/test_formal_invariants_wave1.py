@@ -5,14 +5,13 @@ from __future__ import annotations
 import ipaddress
 import json
 import socket
-from pathlib import Path
 from unittest.mock import AsyncMock, MagicMock
 
 import aiohttp
-from aiohttp import web
 import click
 import discord
 import pytest
+from aiohttp import web
 
 from discord_cli.cli import AliasedGroup, main
 from discord_cli.client import _format_exception

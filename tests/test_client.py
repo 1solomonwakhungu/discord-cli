@@ -50,7 +50,9 @@ class TestRestClient:
     async def test_rest_action_http_exception_formatted(self, monkeypatch):
         monkeypatch.setattr(client_mod.RestClient, "login", AsyncMock(return_value=None))
         response = SimpleNamespace(status=403, reason="Forbidden")
-        http_exc = discord.HTTPException(response, {"code": 50013, "message": "Missing Permissions"})
+        http_exc = discord.HTTPException(
+            response, {"code": 50013, "message": "Missing Permissions"}
+        )
 
         async def http_failing_action(client, **kwargs):
             raise http_exc
@@ -106,7 +108,9 @@ class TestManagementClientOnReady:
 
     async def test_http_exception_includes_status_and_code(self):
         response = SimpleNamespace(status=403, reason="Forbidden")
-        http_exc = discord.HTTPException(response, {"code": 50013, "message": "Missing Permissions"})
+        http_exc = discord.HTTPException(
+            response, {"code": 50013, "message": "Missing Permissions"}
+        )
 
         async def http_failing_action(client, **kwargs):
             raise http_exc
